@@ -1,15 +1,124 @@
 {
     "nav": {
         "about": "hakkında",
-        "stats": "istatistikler"
+        "stats": "istatistikler",
+        "exports": "dışa aktarımlar"
     },
     "edit": {
-        "edit": "Düzenle"
+        "edit": "Düzenle",
+        "remote": "Uzaktan denetimle düzenle (JOSM vb.)",
+        "browser": "Tarayıcıda düzenle (iD)",
+        "error": "Uzak düzenleyici yüklenemedi - çalıştığından ve uzaktan denetimin etkin olduğundan emin olun.\nHata: "
     },
     "names": {
         "power": {
-            "substation": "Trafo merkezi"
-        }
+            "substation": "Trafo merkezi",
+            "transformer": "Transformatör",
+            "tower": "Enerji iletim kulesi",
+            "pole": "Elektrik direği",
+            "generator": "Jeneratör",
+            "generator-solar": "Güneş jeneratörü",
+            "wind-turbine": "Rüzgâr türbini",
+            "switch": "Anahtar",
+            "compensator": "Kompanzatör",
+            "converter": "DC dönüştürücü trafo merkezi",
+            "cable": "Enerji kablosu",
+            "line": "Enerji hattı",
+            "solar-panel": "Güneş paneli",
+            "plant": "Enerji santrali",
+            "hvdc": "HVDC",
+            "line-reference": "Hat referansı",
+            "solar-panel-node": "Güneş paneli (düğüm)",
+            "other-generator": "Diğer jeneratör",
+            "tower-pylon": "Kule/Pilon",
+            "tower-transition": "Geçiş kulesi",
+            "pole-transition": "Geçiş direği",
+            "transformer-3": "Transformatör (3 sargılı)",
+            "switch-disconnector": "Ayırıcı",
+            "switch-breaker": "Devre kesici",
+            "switch-other": "Diğer anahtar",
+            "reactor-series": "Seri reaktör",
+            "reactor-shunt": "Şönt reaktör",
+            "capacitor-series": "Seri kondansatör",
+            "capacitor-shunt": "Şönt kondansatör",
+            "statcom": "Statik VAR kompanzatörü",
+            "synchronous-condenser": "Senkron kompanzatör",
+            "filter": "Filtre",
+            "compensator-other": "Diğer kompanzatör",
+            "current-transformer": "Akım transformatörü",
+            "potential-transformer": "Gerilim transformatörü"
+        },
+        "telecoms": {
+            "communication-line": "Telekom hattı",
+            "data-center": "Telekom binası",
+            "exchange": "Telefon santrali",
+            "cabinet": "Telekom kabini"
+        },
+        "pipeline": "Boru hattı",
+        "petroleum": {
+            "well": "Kuyu",
+            "facility": "Petrol tesisi"
+        },
+        "gas": {
+            "pipeline": {
+                "transmission": "İletim",
+                "distribution": "Dağıtım",
+                "pressure": {
+                    "high": "Yüksek Basınç",
+                    "intermediate": "Orta Basınç",
+                    "low": "Düşük Basınç"
+                }
+            }
+        },
+        "water": {
+            "pipeline": "Su boru hattı",
+            "sewage-treatment-plant": "Atık su arıtma tesisi",
+            "treatment-plant": "Su arıtma tesisi",
+            "pumping-station": "Pompa istasyonu",
+            "well": "Su kuyusu",
+            "reservoir": "Su deposu",
+            "water-pumping-station": "Su pompa istasyonu",
+            "sewage-pumping-station": "Atık su pompa istasyonu"
+        },
+        "cable": "Kablo",
+        "telecom": {
+            "tower-mast": "Kule/Direk",
+            "datacenter": "Veri merkezi"
+        },
+        "cabinet": "Kabin",
+        "substance": {
+            "oil": "Ham petrol",
+            "gas": "Gaz",
+            "petroleum-intermediate": "Petrol ara ürünü",
+            "fuel": "Yakıt",
+            "hydrogen": "Hidrojen",
+            "nitrogen": "Azot",
+            "oxygen": "Oksijen",
+            "beer": "Bira",
+            "co2": "CO<sub>2</sub>",
+            "fresh-water": "Tatlı su",
+            "hot-water": "Sıcak su",
+            "steam": "Buhar",
+            "wastewater": "Atık su",
+            "rainwater": "Yağmur suyu"
+        },
+        "method": {
+            "fission": "Fisyon",
+            "fusion": "Füzyon",
+            "wind-turbine": "Rüzgâr türbini",
+            "water-storage": "Su depolama",
+            "water-pumped-storage": "Pompaj depolamalı",
+            "water-run-of-river": "Nehir tipi",
+            "tidal-barrage": "Baraj",
+            "tidal-stream": "Akıntı",
+            "solar-thermal": "Termal",
+            "solar-photovoltaic": "Fotovoltaik",
+            "combustion": "Yanma",
+            "gasification": "Gazlaştırma",
+            "anaerobic-digestion": "Anaerobik çürütme"
+        },
+        "other-pumping-station": "Diğer pompa istasyonu",
+        "place": "Yer"
     },
     "info": {
         "location": "Konum",
@@ -20,6 +129,107 @@
         "type": "Tip",
         "website": "Web sayfası",
         "view-openstreetmap": "OpenStreetMap'te görüntüle",
-        "substance": "Fiziksel Altyapı"
-    }
+        "substance": "Fiziksel Altyapı",
+        "name": "Ad",
+        "operator": "İşletmeci",
+        "output": "Güç",
+        "source": "Kaynak",
+        "start-date": "Başlangıç tarihi",
+        "usage": "Kullanım",
+        "design": "Tasarım",
+        "material": "Malzeme",
+        "line-attachment": "Hat bağlantısı",
+        "line-management": "Hat yönetimi",
+        "transformer-type": "Transformatör türü",
+        "voltage": "Gerilim"
+    },
+    "units": {
+        "kV": "kV",
+        "Hz": "Hz",
+        "MW": "MW",
+        "DC": "DC",
+        "below_10kv": "< 10 kV",
+        "ge_kv": "≥ {{voltage}} kV",
+        "kW": "kW",
+        "V": "V"
+    },
+    "more_info": "Daha fazla bilgi",
+    "wikipedia": "Vikipedi",
+    "wikimedia-commons": "Wikimedia Commons",
+    "wikidata": "Vikiveri",
+    "key": {
+        "name": "Açıklama",
+        "power-lines": "Enerji Hatları",
+        "power-plants": "Enerji Santralleri",
+        "power-generators": "Enerji Jeneratörleri",
+        "power-line-supports": "Enerji Hattı Destekleri",
+        "switchgear": "Şalt",
+        "telecoms": "Telekom",
+        "gas": "Gaz",
+        "petroleum": "Petrol",
+        "water": "Su",
+        "traction": "Cer (< 50 Hz)"
+    },
+    "location": {
+        "underground": "Yer altı",
+        "underwater": "Su altı",
+        "overhead": "Havai",
+        "roof": "Çatı",
+        "surface": "Yüzey",
+        "outdoor": "Dış mekân",
+        "indoor": "İç mekân"
+    },
+    "power": {
+        "source": {
+            "coal": "Kömür",
+            "geothermal": "Jeotermal",
+            "hydro": "Hidroelektrik",
+            "nuclear": "Nükleer",
+            "oil-gas": "Petrol/Gaz",
+            "gas": "Gaz",
+            "solar": "Güneş",
+            "wind": "Rüzgâr",
+            "biomass": "Biyokütle",
+            "waste": "Atık",
+            "battery": "Batarya",
+            "unknown": "Diğer/Bilinmeyen"
+        },
+        "substation-type": {
+            "transmission": "İletim",
+            "distribution": "Dağıtım",
+            "traction": "Cer",
+            "converter": "DC Dönüştürücü"
+        }
+    },
+    "other": "Diğer",
+    "warning": "Uyarı",
+    "warnings": {
+        "webgl": "<p>Tarayıcınız Open Infrastructure Map ile performans veya işlevsellik sorunları yaşayabilir.</p><p>Bu sitenin iyi çalışması için donanım hızlandırmalı <a href=\"http://webglreport.com\">WebGL</a> gereklidir.</p><p>Tarayıcınız WebGL destekliyorsa bu site için tarayıcı parmak izi korumasını devre dışı bırakmanız gerekebilir.</p>"
+    },
+    "layers": {
+        "background": "Arka plan",
+        "heatmaps": "Isı haritaları",
+        "overlays": "Kaplamalar",
+        "infrastructure": "Altyapı",
+        "validation": "Doğrulama",
+        "nighttime-lights": "Gece Işıkları",
+        "power": "Enerji",
+        "solar-generation": "Güneş Enerjisi Üretimi",
+        "telecoms": "Telekom",
+        "petroleum": "Petrol ve Doğal Gaz",
+        "water": "Su",
+        "borders": "Sınırlar",
+        "labels": "Etiketler",
+        "title": "Katmanlar",
+        "other-pipelines": "Diğer Boru Hatları",
+        "osmose-power": "Osmose (Enerji)"
+    },
+    "construction": "yapım aşamasında",
+    "disused": "kullanım dışı",
+    "coordinates": "Koordinatlar",
+    "search": {
+        "clear": "Aramayı temizle",
+        "no-results": "Sonuç bulunamadı"
+    },
+    "openstreetmap": "OpenStreetMap"
 }
