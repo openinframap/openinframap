@@ -37,6 +37,7 @@ function fieldName(key: string) {
       output: t('info.output'),
       source: t('info.source'),
       start_date: t('info.start-date'),
+      check_date: t('info.check-date'),
       method: t('info.generation-method'),
       substation: t('info.substation-type'),
       ref: t('info.reference'),
