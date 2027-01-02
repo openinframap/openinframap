@@ -104,6 +104,10 @@ field_sets:
     - name: start_date
       sql: tags->'start_date'
 
+  check_date:
+    - name: check_date
+      sql: tags -> 'check_date'
+
   transformer:
     - name: voltage_primary
       sql: convert_voltage(tags -> 'voltage:primary') / 1000
@@ -132,7 +136,7 @@ layers:
       - openinframap
       - power
     geometry_type: LineString
-    field_sets: [geom, name, frequency, wiki, lifecycle, start_date]
+    field_sets: [geom, name, frequency, wiki, lifecycle, start_date, check_date]
     id_field: osm_id
     fields:
       - name: tunnel
@@ -174,7 +178,7 @@ layers:
       - power
     geometry_type: Point
     min_zoom: 13
-    field_sets: [geom, name, lifecycle, url, start_date, transformer]
+    field_sets: [geom, name, lifecycle, url, start_date, transformer, check_date]
     id_field: osm_id
     fields:
       - name: transition
@@ -216,7 +220,7 @@ layers:
       - power
     geometry_type: Polygon
     min_zoom: 13
-    field_sets: [geom, name, frequency, voltages, lifecycle, wiki, url, start_date]
+    field_sets: [geom, name, frequency, voltages, lifecycle, wiki, url, start_date, check_date]
     fields:
       - name: substation
       - name: location
@@ -234,7 +238,7 @@ layers:
       - power
     geometry_type: Point
     min_zoom: 5
-    field_sets: [geom_centroid, area, name, frequency, voltages, lifecycle, wiki, url, start_date]
+    field_sets: [geom_centroid, area, name, frequency, voltages, lifecycle, wiki, url, start_date, check_date]
     fields:
       - name: substation
     id_field: osm_id
@@ -253,7 +257,7 @@ layers:
       - power
     geometry_type: Polygon
     min_zoom: 5
-    field_sets: [geom, name, wiki, source, output, lifecycle, url, start_date]
+    field_sets: [geom, name, wiki, source, output, lifecycle, url, start_date, check_date]
     id_field: osm_id
     fields:
       - name: method
@@ -276,7 +280,7 @@ layers:
       - power
     geometry_type: Point
     min_zoom: 5
-    field_sets: [geom_centroid, name, wiki, source, output, lifecycle, url, start_date]
+    field_sets: [geom_centroid, name, wiki, source, output, lifecycle, url, start_date, check_date]
     id_field: osm_id
     fields:
       - name: method
@@ -301,7 +305,7 @@ layers:
       - power
     geometry_type: Point
     min_zoom: 9
-    field_sets: [geom_centroid, name, wiki, source, lifecycle, url, generator, start_date, frequency]
+    field_sets: [geom_centroid, name, wiki, source, lifecycle, url, generator, start_date, frequency, check_date]
     id_field: osm_id
     from: osm_power_generator
     where: >
@@ -314,7 +318,7 @@ layers:
       - power
     geometry_type: Polygon
     min_zoom: 13
-    field_sets: [geom, name, wiki, source, lifecycle, url, generator, start_date, frequency]
+    field_sets: [geom, name, wiki, source, lifecycle, url, generator, start_date, frequency, check_date]
     id_field: osm_id
     from: osm_power_generator
     where: >
@@ -329,7 +333,7 @@ layers:
       - power
     geometry_type: Point
     min_zoom: 14
-    field_sets: [geom_centroid, name, start_date, frequency, transformer]
+    field_sets: [geom_centroid, name, start_date, frequency, transformer, check_date]
     id_field: osm_id
     from: osm_power_switchgear
     where: type = 'transformer' AND geometry && !BBOX!
@@ -340,7 +344,7 @@ layers:
       - power
     geometry_type: Point
     min_zoom: 14
-    field_sets: [geom_centroid, name, start_date]
+    field_sets: [geom_centroid, name, start_date, check_date]
     fields:
       - name: type
         sql: tags -> 'compensator'
@@ -360,7 +364,7 @@ layers:
       - power
     geometry_type: Point
     min_zoom: 14
-    field_sets: [geom_centroid, name, start_date]
+    field_sets: [geom_centroid, name, start_date, check_date]
     fields:
       - name: type
         sql: tags -> 'switch'
@@ -392,7 +396,7 @@ layers:
       - telecoms
     geometry_type: LineString
     id_field: osm_id
-    field_sets: [geom, name, start_date]
+    field_sets: [geom, name, start_date, check_date]
     fields:
       - name: location
         sql: tags -> 'location'
@@ -409,7 +413,7 @@ layers:
     geometry_type: Polygon
     min_zoom: 10
     id_field: osm_id
-    field_sets: [geom, name, wiki, start_date]
+    field_sets: [geom, name, wiki, start_date, check_date]
     fields:
       - name: type
     from: osm_telecom_building
@@ -421,7 +425,7 @@ layers:
     geometry_type: Point
     min_zoom: 5
     id_field: osm_id
-    field_sets: [geom_centroid, name, wiki, start_date]
+    field_sets: [geom_centroid, name, wiki, start_date, check_date]
     fields:
       - name: type
     from: osm_telecom_building
@@ -434,7 +438,7 @@ layers:
     geometry_type: Point
     min_zoom: 10
     id_field: osm_id
-    field_sets: [geom_centroid, name, wiki, start_date, lifecycle]
+    field_sets: [geom_centroid, name, wiki, start_date, lifecycle, check_date]
     fields:
       - name: material
         sql: tags -> 'material'
@@ -450,7 +454,7 @@ layers:
     geometry_type: Point
     min_zoom: 10
     id_field: osm_id
-    field_sets: [geom_centroid, name, wiki, start_date, lifecycle]
+    field_sets: [geom_centroid, name, wiki, start_date, lifecycle, check_date]
     from: osm_telecom_antenna
     where: ST_GeometryType(geometry) = 'ST_Point' AND geometry && !BBOX!
 
@@ -460,7 +464,7 @@ layers:
     geometry_type: Point
     min_zoom: 10
     id_field: osm_id
-    field_sets: [geom_centroid, name, wiki, start_date, lifecycle]
+    field_sets: [geom_centroid, name, wiki, start_date, lifecycle, check_date]
     from: osm_street_cabinet
     where: first_semi(utility) = 'telecom' AND geometry && !BBOX!
 
@@ -471,7 +475,7 @@ layers:
     geometry_type: LineString
     min_zoom: 2
     id_field: osm_id
-    field_sets: [geom, name, wiki, start_date]
+    field_sets: [geom, name, wiki, start_date, check_date]
     fields:
       - name: location
         sql: tags -> 'location'
@@ -500,7 +504,7 @@ layers:
     geometry_type: LineString
     min_zoom: 2
     id_field: osm_id
-    field_sets: [geom, name, wiki, start_date]
+    field_sets: [geom, name, wiki, start_date, check_date]
     fields:
       - name: location
         sql: tags -> 'location'
@@ -528,7 +532,7 @@ layers:
     geometry_type: Point
     min_zoom: 10
     id_field: osm_id
-    field_sets: [geom, name, start_date]
+    field_sets: [geom, name, start_date, check_date]
     from: osm_petroleum_well
     where: geometry && !BBOX!
 
@@ -539,7 +543,7 @@ layers:
     geometry_type: Polygon
     min_zoom: 8
     id_field: osm_id
-    field_sets: [geom, name, start_date, wiki]
+    field_sets: [geom, name, start_date, wiki, check_date]
     from: osm_petroleum_site
     where: geometry && !BBOX!
 
@@ -550,7 +554,7 @@ layers:
     geometry_type: LineString
     min_zoom: 3
     id_field: osm_id
-    field_sets: [geom, name, wiki, start_date]
+    field_sets: [geom, name, wiki, start_date, check_date]
     fields:
       - name: location
         sql: tags -> 'location'
@@ -574,7 +578,7 @@ layers:
     geometry_type: LineString
     min_zoom: 3
     id_field: osm_id
-    field_sets: [geom, name, wiki, start_date]
+    field_sets: [geom, name, wiki, start_date, check_date]
     from: osm_pressurised_waterway
     where: geometry && !BBOX! AND ST_Length(geometry) > !PIXEL_WIDTH! / 4
 
@@ -584,7 +588,7 @@ layers:
     geometry_type: Polygon
     min_zoom: 10
     id_field: osm_id
-    field_sets: [geom, name, wiki, start_date]
+    field_sets: [geom, name, wiki, start_date, check_date]
     from: osm_water_treatment_plant
     where: ST_GeometryType(geometry) IN ('ST_Polygon', 'ST_MultiPolygon') AND geometry && !BBOX!
 
@@ -594,7 +598,7 @@ layers:
     geometry_type: Point
     min_zoom: 6
     id_field: osm_id
-    field_sets: [geom_centroid, name, wiki, start_date]
+    field_sets: [geom_centroid, name, wiki, start_date, check_date]
     from: osm_water_treatment_plant
     where: geometry && !BBOX!
 
@@ -604,7 +608,7 @@ layers:
     geometry_type: Polygon
     min_zoom: 10
     id_field: osm_id
-    field_sets: [geom, name, wiki, start_date]
+    field_sets: [geom, name, wiki, start_date, check_date]
     from: osm_wastewater_plant
     where: ST_GeometryType(geometry) IN ('ST_Polygon', 'ST_MultiPolygon') AND geometry && !BBOX!
 
@@ -614,7 +618,7 @@ layers:
     geometry_type: Point
     min_zoom: 6
     id_field: osm_id
-    field_sets: [geom_centroid, name, wiki, start_date]
+    field_sets: [geom_centroid, name, wiki, start_date, check_date]
     from: osm_wastewater_plant
     where: geometry && !BBOX!
 
@@ -624,7 +628,7 @@ layers:
     geometry_type: Polygon
     min_zoom: 4
     id_field: osm_id
-    field_sets: [geom, name, wiki, start_date]
+    field_sets: [geom, name, wiki, start_date, check_date]
     fields:
       - name: type
     from: osm_water_reservoir
@@ -636,7 +640,7 @@ layers:
     geometry_type: Point
     min_zoom: 4
     id_field: osm_id
-    field_sets: [geom_centroid, name, wiki, start_date]
+    field_sets: [geom_centroid, name, wiki, start_date, check_date]
     fields:
       - name: type
     from: osm_water_reservoir
@@ -648,7 +652,7 @@ layers:
     geometry_type: Point
     min_zoom: 8
     id_field: osm_id
-    field_sets: [geom_centroid, name, wiki, start_date]
+    field_sets: [geom_centroid, name, wiki, start_date, check_date]
     from: osm_water_tower
     where: geometry && !BBOX!
 
@@ -658,7 +662,7 @@ layers:
     geometry_type: Point
     min_zoom: 8
     id_field: osm_id
-    field_sets: [geom_centroid, name, wiki, start_date]
+    field_sets: [geom_centroid, name, wiki, start_date, check_date]
     from: osm_water_well
     where: geometry && !BBOX!
 
@@ -668,7 +672,7 @@ layers:
     geometry_type: Polygon
     min_zoom: 10
     id_field: osm_id
-    field_sets: [geom, name, wiki, start_date]
+    field_sets: [geom, name, wiki, start_date, check_date]
     fields:
       - name: substance
     from: osm_pumping_station
@@ -680,7 +684,7 @@ layers:
     geometry_type: Point
     min_zoom: 6
     id_field: osm_id
-    field_sets: [geom_centroid, name, wiki, start_date]
+    field_sets: [geom_centroid, name, wiki, start_date, check_date]
     fields:
       - name: substance
     from: osm_pumping_station
@@ -692,6 +696,6 @@ layers:
     geometry_type: Point
     min_zoom: 10
     id_field: osm_id
-    field_sets: [geom_centroid, name, wiki, start_date]
+    field_sets: [geom_centroid, name, wiki, start_date, check_date]
     from: osm_street_cabinet
     where: first_semi(utility) IN ('water', 'sewerage') AND geometry && !BBOX!

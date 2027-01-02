@@ -121,6 +121,7 @@
     "output": "Power",
     "source": "Source",
     "start-date": "Start date",
+    "check-date": "Last checked",
     "generation-method": "Generation method",
     "substation-type": "Substation type",
     "reference": "Reference",
